@@ -12,7 +12,14 @@ python3 -m http.server 8000
 
 Dann `http://localhost:8000` öffnen.
 
-**GitHub Pages:** Ordner in ein Repository legen → *Settings → Pages → Branch: main / root*. Fertig.
+**Online stellen (GitHub Pages, kostenlos, dauerhaft):**
+1. Auf github.com ein neues, öffentliches Repository `jacky-jones` anlegen.
+2. Alle Dateien dieses Ordners hochladen (*Add file → Upload files*).
+3. *Settings → Pages → Source: Deploy from a branch → main / (root) → Save*.
+4. Nach 1–2 Minuten läuft das Spiel unter `https://<dein-name>.github.io/jacky-jones/`.
+
+**Vollbild:** Gespielt wird nur im Vollbild. Vor dem Spiel kommt ein VOLLBILD-Knopf, verlässt man das Vollbild, pausiert das Spiel.
+Auf dem iPhone kann Safari keine Webseite ins Vollbild schalten – dort *Teilen → Zum Home-Bildschirm*, dann startet das Spiel als App im Vollbild.
 
 ## Steuerung
 | | PC | Handy |
