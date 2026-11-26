@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#05040a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>JACKY JONES</title>
+  <!-- Als App zum Home-Bildschirm hinzufügen → startet im Vollbild (auch auf dem iPhone) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <!-- Inline-Icon, damit der Browser kein favicon.ico sucht (keine 404 in der Konsole) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23140e18'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%23ffd84a'/%3E%3Crect x='1' y='1' width='6' height='1' fill='%23000'/%3E%3C/svg%3E">
+  <style>
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #05040a; overflow: hidden;
+      touch-action: none; user-select: none; -webkit-user-select: none;
+      -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+    /* Welt-Canvas: niedrige Auflösung, ganzzahlig hochskaliert, KEIN Weichzeichnen */
+    #game {
+      position: absolute; left: 0; top: 0;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      image-rendering: -moz-crisp-edges;
+    }
+    /* Overlay für HUD und Menüs (volle Auflösung) */
+    #ui { position: absolute; left: 0; top: 0; z-index: 2; touch-action: none; }
+    #nameInput {
+      display: none; position: absolute; z-index: 3; box-sizing: border-box;
+      background: #120a14; color: #ffffff; border: 3px solid #d8282a; outline: none;
+      font-family: "Courier New", monospace; font-weight: bold; text-transform: uppercase;
+      text-align: center; letter-spacing: 0.15em; padding: 0 0.3em; border-radius: 0;
+    }
+    #loading {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: #d8282a; font: bold 20px "Courier New", monospace; letter-spacing: 0.3em; z-index: 4;
+      background: #05040a;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <canvas id="ui"></canvas>
+  <input id="nameInput" type="text" maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Dein Name">
+  <div id="loading">SCHMERZKE LÄDT...</div>
+  <noscript><p style="color:#fff;text-align:center">JACKY JONES braucht JavaScript.</p></noscript>
+  <!-- Einstiegspunkt: ES-Module, kein Build-Schritt -->
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
